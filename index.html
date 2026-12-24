@@ -8,18 +8,18 @@
 <meta name="theme-color" content="#ffffff">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'none'">
 <title>مجموعة العساف | المبيعات اليومية</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232f6d72'/%3E%3Cpath d='M9 23v-7M16 23V9M23 23v-11' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300456f'/%3E%3Cpath d='M9 23v-7M16 23V9M23 23v-11' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root,.sheet{color-scheme:light;--page:#fff;--card:#fff;--soft:#f6f8f8;--ink:#1e2b31;--ink2:#667580;--line:#e5eaec;--base:#c3cdd1;--acc:#2f6d72;--accsoft:#eaf2f2;--s1:#6fa3a6;--up:#2a7650;--down:#b04347;--warn:#6b5318;--warnbg:#fbf6e8}
-:root[data-theme=dark]{color-scheme:dark;--page:#151b1e;--card:#151b1e;--soft:#1d2529;--ink:#e6ecee;--ink2:#9babb2;--line:#2a3439;--base:#47555c;--acc:#8cc3c6;--accsoft:#20312f;--s1:#5f9699;--up:#74c69c;--down:#ec9396;--warn:#e6cf94;--warnbg:#2c2717}
+:root,.sheet{color-scheme:light;--page:#fff;--card:#fff;--soft:#f6f8f8;--ink:#1e2b31;--ink2:#667580;--line:#e5eaec;--base:#c3cdd1;--acc:#00456f;--accsoft:#eaf3fa;--s1:#5aa7dc;--up:#137a45;--down:#c02a30;--warn:#6b5318;--warnbg:#fbf6e8}
+:root[data-theme=dark]{color-scheme:dark;--page:#151b1e;--card:#151b1e;--soft:#1d2529;--ink:#e6ecee;--ink2:#9babb2;--line:#2a3439;--base:#47555c;--acc:#8cc6ee;--accsoft:#1c2d3a;--s1:#4b94c8;--up:#74c69c;--down:#ec9396;--warn:#e6cf94;--warnbg:#2c2717}
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;background:var(--page);color:var(--ink);font:16px/1.6 "Cairo","Segoe UI",Tahoma,sans-serif}
 button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 h1,h2,p{margin:0}
-.mark img{display:block;max-height:44px;max-width:120px}
+.mark img{display:block;width:112px;height:auto}[data-theme=dark] #side .mark img,[data-theme=dark] #login .mark img{background:#fff;padding:8px;border-radius:6px}.haslogo .org{display:none!important}
 
 #login{min-height:100vh;display:grid;place-items:center;padding:24px}
 #loginForm{width:min(340px,100%)}
@@ -75,7 +75,7 @@ tr.lead0 td{border-bottom:0;padding-bottom:2px}
 tr.sub td{color:var(--ink2);font-size:14px;padding-block:0 10px}tr.sub td:first-child{padding-inline-start:16px}
 tbody tr:last-child td{border-bottom:0}
 tfoot td{font-weight:700;border-top:1.5px solid var(--ink);border-bottom:0;padding-top:13px}
-.up{color:var(--up)}.down{color:var(--down)}.mute{color:var(--ink2)}
+td.up,tr.sub td.up,.up{color:var(--up)}td.down,tr.sub td.down,.down{color:var(--down)}.mute{color:var(--ink2)}
 .note{background:var(--warnbg);color:var(--warn);border-radius:6px;padding:10px 14px;font-size:15px}
 .list{list-style:none;margin:0;padding:0}.list li{padding:13px 0;border-bottom:1px solid var(--line)}.list b{display:block;font-weight:700}.list span{color:var(--ink2)}
 .empty{padding:26px 0;color:var(--ink2)}.more{margin-top:14px}
@@ -86,15 +86,15 @@ svg.ch text{fill:var(--ink2);font-size:13px;font-family:inherit}svg.ch text.val{
 #tip{position:fixed;z-index:50;pointer-events:none;background:var(--card);border:1px solid var(--base);border-radius:6px;padding:7px 11px;font-size:14px}
 
 #preview{position:fixed;inset:0;z-index:30;background:#e3e8ea;color:#1e2b31;display:flex;flex-direction:column}
-.pbar{--page:#fff;--ink:#1e2b31;--line:#dbe2e4;--soft:#f6f8f8;--base:#c3cdd1;--acc:#2f6d72;background:#fff;border-bottom:1px solid #d3dbde;display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap;padding:10px 22px}
+.pbar{--page:#fff;--ink:#1e2b31;--line:#dbe2e4;--soft:#f6f8f8;--base:#c3cdd1;--acc:#00456f;background:#fff;border-bottom:1px solid #d3dbde;display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap;padding:10px 22px}
 .pbar b{font-weight:700}.pbar span{color:#667580}.pbar .acts{align-items:center}.pbar label{display:flex;gap:7px;align-items:center;margin-inline-end:8px}
 #pages{flex:1;overflow:auto;padding:24px}
 #paper{display:flex;flex-direction:column;align-items:center;gap:20px;zoom:var(--z,1);width:max-content;min-width:100%}
 #paper.book{flex-direction:row;justify-content:center;gap:2px}#paper.book .sheet{display:none}#paper.book .sheet.on{display:flex}
-.sheet{background:#fff;color:var(--ink);width:210mm;height:297mm;padding:14mm 16mm 9mm;display:flex;flex-direction:column;overflow:hidden;font-size:13px;line-height:1.5;flex:none}
+.sheet{background:#fff;color:var(--ink);width:210mm;height:297mm;padding:10mm 16mm 9mm;display:flex;flex-direction:column;overflow:hidden;font-size:13px;line-height:1.5;flex:none}
 .shead{display:flex;align-items:flex-end;gap:14px;margin-bottom:8mm}
 .shead h1{font-size:24px;font-weight:700;line-height:1.35}.shead p{color:var(--ink2);font-size:14px}
-.shead .r{margin-inline-start:auto;text-align:end;color:var(--ink2)}.shead .r b{display:block;color:var(--ink);font-weight:700;font-size:14px}.shead .r .mark img{max-height:13mm;margin-inline-start:auto;margin-bottom:4px}
+.shead .r{margin-inline-start:auto;text-align:end;color:var(--ink2)}.shead .r b{display:block;color:var(--ink);font-weight:700;font-size:14px}.shead .mark img{width:auto;height:22mm}.shead.next .mark img{height:11mm}
 .shead.next{margin-bottom:6mm;padding-bottom:2.5mm;border-bottom:1px solid var(--line)}.shead.next h1{font-size:14px}.shead.next p{font-size:12px}
 .sbody{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:8mm}.sbody>*{flex:none}
 .sfoot{display:flex;justify-content:space-between;margin-top:4mm;color:var(--ink2);font-size:11.5px}
@@ -130,7 +130,7 @@ table.daily tbody td:nth-child(6){font-weight:700}table.daily tr.sub td:nth-chil
 .facts dt,.facts dd{margin:0;padding:9px 14px;border-top:1px solid var(--line)}.facts dt:first-of-type,.facts dd:first-of-type{border-top:0}
 .facts dt{background:var(--soft);color:var(--ink2);border-inline-end:1px solid var(--line);white-space:nowrap}
 .box>header h2{color:var(--acc)}
-.shead{border-bottom:2px solid var(--acc);padding-bottom:4mm;margin-bottom:6mm}.shead h1{font-weight:700}
+.shead{align-items:center;border-bottom:2px solid var(--acc);padding-bottom:3.5mm;margin-bottom:5.5mm}.shead h1{font-weight:700}
 .shead .r b{font-size:16px}.shead.next{border-bottom:1px solid var(--acc)}
 .sbody{gap:6mm}.sfoot{border-top:1px solid var(--base);padding-top:2.5mm}
 .sheet .fig{padding:9px 12px}.sheet .fig .v{font-size:18px}.sheet .fig.lead .v,.sheet.roomy .fig.lead .v{font-size:32px}
@@ -156,7 +156,7 @@ table.daily tbody td:nth-child(6){font-weight:700}table.daily tr.sub td:nth-chil
 <section id="login" hidden>
   <form id="loginForm">
     <div class="mark" data-mark hidden></div>
-    <h1>المبيعات اليومية</h1><p>مجموعة العساف</p>
+    <h1>المبيعات اليومية</h1><p class="org">مجموعة العساف</p>
     <label for="key">كلمة المرور</label>
     <input id="key" type="password" autocomplete="new-password" required>
     <label class="check"><input id="keep" type="checkbox"> تذكرني على هذا الجهاز</label>
@@ -167,7 +167,7 @@ table.daily tbody td:nth-child(6){font-weight:700}table.daily tr.sub td:nth-chil
 
 <div id="shell" hidden>
   <aside id="side">
-    <div class="brand"><div class="mark" data-mark hidden></div><b>المبيعات اليومية</b><span>مجموعة العساف</span></div>
+    <div class="brand"><div class="mark" data-mark hidden></div><b>المبيعات اليومية</b><span class="org">مجموعة العساف</span></div>
     <nav id="nav" aria-label="التقارير"></nav>
     <div class="sidefoot"><span id="stamp"></span><div><button id="theme">داكن</button><button id="logout">خروج</button></div></div>
   </aside>
@@ -305,7 +305,7 @@ $('content').addEventListener('click', () => $('shell').classList.remove('open')
 let logoOk = false;
 const mark = () => logoOk ? h('div',{class:'mark'}, h('img',{src:LOGO,alt:''})) : null;
 const fillMarks = () => document.querySelectorAll('[data-mark]').forEach(m => { m.hidden = !logoOk; if (logoOk) m.replaceChildren(h('img',{src:LOGO,alt:''})); });
-{ const i = new Image(); i.onload = () => { logoOk = true; fillMarks(); }; i.src = LOGO; fillMarks(); }
+{ const i = new Image(); i.onload = () => { logoOk = true; document.body.classList.add('haslogo'); fillMarks(); }; i.src = LOGO; fillMarks(); }
 
 /* ---------- الرسوم ---------- */
 function tip(e, title, rows){
@@ -336,9 +336,9 @@ function columns(items, W, H, names){
 const pill = p => p == null ? null : h('span',{class:Math.abs(p) < .05 ? 'mute' : p > 0 ? 'up' : 'down'}, (Math.abs(p) < .05 ? '' : p > 0 ? '▲ ' : '▼ ') + ltr(Math.abs(p).toFixed(1) + '%'));
 const delta = v => ({ f:'delta', v }), met1 = v => ({ f:'met', v }), share = (v, t) => ({ f:'share', v:t ? v/t*100 : 0 }), change = (a, b) => ({ f:'pct', v:ratio(a,b) }), text = (v, c) => ({ f:'text', v, c });
 function cell(c){
-  if (typeof c === 'number') return h('td',{class:'n'}, Math.abs(c) < .005 ? '–' : fmt(c));
+  if (typeof c === 'number') return h('td',{class:c <= -.5 ? 'n down' : 'n'}, Math.abs(c) < .005 ? '–' : fmt(c));
   if (c == null || typeof c === 'string') return h('td',{}, c||'');
-  if (c.f === 'delta') return h('td',{class:'n'}, Math.abs(c.v) < .5 ? '–' : ltr((c.v > 0 ? '+' : '−') + fmt(Math.abs(c.v))));
+  if (c.f === 'delta') return h('td',{class:'n ' + (Math.abs(c.v) < .5 ? '' : c.v > 0 ? 'up' : 'down')}, Math.abs(c.v) < .5 ? '–' : ltr((c.v > 0 ? '+' : '−') + fmt(Math.abs(c.v))));
   if (c.f === 'met') return h('td',{class:'n'}, c.v ? fmt(c.v,1) : '–');
   if (c.f === 'money') return h('td',{class:'n'}, c.v ? fmt(c.v,2) : '');
   if (c.f === 'pct') return h('td',{class:'n'}, c.v == null ? '–' : pill(c.v));
@@ -419,7 +419,7 @@ const REP = {
     const list = useDepts(q => D.range(a,d,q) || D.val(p,q) || D.range(pa,p,q)), rows = [];
     list.forEach(q => { const v = D.val(d,q), pv = D.val(p,q), note = D.notes.get(d+'|'+q), z = q === ZAHAL, m = z ? D.metres(d) : 0, pmt = z ? D.metres(p) : 0, x = D.range(a,d,q), y = D.range(pa,p,q);
       rows.push({ lead0:z, cells:[q, !v && note ? text(note,'n') : text(v ? fmt(v) : '–','n key'), !pv && fri ? text('الجمعة','n mute') : pv, delta(v-pv), chg(v,pv), x, y, chg(x,y)] });
-      if (z) rows.push({ sub:true, cells:['بالمتر', met1(m), met1(pmt), text(Math.abs(m-pmt) < .05 ? '–' : ltr((m > pmt ? '+' : '−') + fmt(Math.abs(m-pmt),1)),'n'), chg(m,pmt), met1(mRange(a,d)), met1(mRange(pa,p)), chg(mRange(a,d),mRange(pa,p))] }); });
+      if (z) rows.push({ sub:true, cells:['بالمتر', met1(m), met1(pmt), text(Math.abs(m-pmt) < .05 ? '–' : ltr((m > pmt ? '+' : '−') + fmt(Math.abs(m-pmt),1)),'n ' + (Math.abs(m-pmt) < .05 ? '' : m > pmt ? 'up' : 'down')), chg(m,pmt), met1(mRange(a,d)), met1(mRange(pa,p)), chg(mRange(a,d),mRange(pa,p))] }); });
     const A = list.map(q => ({ q, v:D.val(d,q), g:D.val(d,q)-D.val(p,q) })), top = A.slice().sort((x,y) => y.v-x.v)[0], up = A.slice().sort((x,y) => y.g-x.g)[0], dn = A.slice().sort((x,y) => x.g-y.g)[0], none = A.filter(x => !x.v).map(x => x.q);
     const facts = D.has(d) ? [top && top.v > 0 && ['أعلى قسم', top.q + ' بمبيعات ' + fmt(top.v) + ' ريال، وهي ' + ltr((top.v/t*100).toFixed(1) + '%') + ' من مبيعات اليوم'], pt && up && up.g > .5 && ['أكبر زيادة', up.q + ' بزيادة ' + fmt(up.g) + ' ريال عن يوم ' + dm(p)], pt && dn && dn.g < -.5 && ['أكبر انخفاض', dn.q + ' بانخفاض ' + fmt(-dn.g) + ' ريال عن يوم ' + dm(p)], none.length && ['بدون مبيعات اليوم', none.join('، ')]].filter(Boolean) : [];
     return { title:'تقرير المبيعات اليومي', sub:longDate(d), file:'التقرير اليومي ' + d, roomy:true, blocks:[
@@ -526,7 +526,7 @@ $('csv').addEventListener('click', () => {
 const P = { det:false, book:false, at:0 };
 function compose(){
   const paper = $('paper'), sheets = []; paper.className = ''; paper.replaceChildren(); paper.style.setProperty('--z',1);
-  let body; const add = () => { const first = !sheets.length; body = h('div',{class:'sbody'}); const s = h('section',{class:'sheet' + (R.roomy ? ' roomy' : '')}, h('div',{class:'shead' + (first ? '' : ' next')}, h('div',{}, h('h1',{},R.title), first && h('p',{},R.sub)), h('div',{class:'r'}, first && mark(), h('b',{},ORG), first && 'المبيعات اليومية')), body, h('div',{class:'sfoot'}, h('span',{},'المبالغ بالريال قبل الضريبة'), h('span',{},'صدر في ' + dmy(D.updated.slice(0,10))), h('span',{class:'pg'}))); paper.append(s); sheets.push(s); };
+  let body; const add = () => { const first = !sheets.length; body = h('div',{class:'sbody'}); const s = h('section',{class:'sheet' + (R.roomy ? ' roomy' : '')}, h('div',{class:'shead' + (first ? '' : ' next')}, h('div',{}, h('h1',{},R.title), first && h('p',{},R.sub)), h('div',{class:'r'}, logoOk ? mark() : [h('b',{},ORG), first && 'المبيعات اليومية'])), body, h('div',{class:'sfoot'}, h('span',{},'المبالغ بالريال قبل الضريبة'), h('span',{},'صدر في ' + dmy(D.updated.slice(0,10))), h('span',{class:'pg'}))); paper.append(s); sheets.push(s); };
   const fits = () => body.scrollHeight <= body.clientHeight + 1, mount = el => { body.append(el); drawPlots(el); };
   add();
   R.blocks.forEach(b0 => {
