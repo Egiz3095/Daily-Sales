@@ -171,7 +171,7 @@ table.daily thead tr.grp th:nth-child(4),table.daily thead tr:nth-child(2) th:nt
 .sheet .letter table{width:200px;justify-self:end;border-color:var(--acc)}.sheet .letter td,.sheet.roomy .letter td{border:1px solid var(--acc);padding:4px 9px;font-size:12.5px;text-align:start}
 .sheet .letter td:first-child{background:var(--accsoft);color:var(--acc);font-weight:700;width:74px;padding-inline-start:9px}
 .bar{background:var(--acc);color:#fff;text-align:center;font-size:20px;font-weight:700;padding:6px;margin:4mm 0 5mm;line-height:1.5}
-.sheet table.pairs td{padding:7px 12px;font-size:13.5px}.sheet table.pairs td:nth-child(odd){background:var(--accsoft);color:var(--acc);font-weight:700;width:21%}
+.sheet table.pairs td{padding:7px 12px;font-size:13.5px}.sheet table.pairs td:nth-child(odd){background:var(--accsoft);color:var(--acc);font-weight:700;width:25%;white-space:nowrap}
 .sign{margin-top:auto!important;display:grid;grid-template-columns:repeat(3,1fr);gap:14mm;text-align:center;font-weight:600;padding:15mm 0 6px}.sign div{border-top:1px solid var(--ink);padding-top:4px}
 .sheet .figs{border-top:1px solid var(--base)}
 .sheet.roomy table.daily td{font-size:14px;padding:8.5px 5px}.sheet.roomy table.daily td:nth-child(2){padding-inline-start:12px}.sheet.roomy table.daily th{font-size:13px;padding:7px 4px}.sheet.roomy table.daily tfoot td{font-size:14.5px}
@@ -476,16 +476,16 @@ const REP = {
     const facts = D.has(d) ? [top && top.v > 0 && ['أعلى قسم', top.q + ' بمبيعات ' + fmt(top.v) + ' ريال، وهي ' + ltr((top.v/t*100).toFixed(1) + '%') + ' من مبيعات اليوم'], pt && up && up.g > .5 && ['أكبر زيادة', up.q + ' بزيادة ' + fmt(up.g) + ' ريال عن يوم ' + dm(p)], pt && dn && dn.g < -.5 && ['أكبر انخفاض', dn.q + ' بانخفاض ' + fmt(-dn.g) + ' ريال عن يوم ' + dm(p)], none.length && ['بدون مبيعات اليوم', none.join('، ')]].filter(Boolean) : [];
     return { title:'تقرير المبيعات اليومي', sub:longDate(d), file:'التقرير اليومي ' + d, sign:true, meta:[['اليوم', DAYS[wday(d)]],['التاريخ', dmy(d)],['المقارنة', dmy(p)]], roomy:true, blocks:[
       !D.has(d) && { k:'note', text:wday(d) === 5 ? 'مبيعات الجمعة مضمومة على يوم الخميس السابق لها.' : 'لا توجد حركات مسجلة في هذا اليوم.' },
-      { k:'kpi', only:'screen', items:[['مبيعات اليوم', fmt(t), vs(t, pt, 'عن ' + dmy(p))], ['يوم المقارنة', fmt(pt), longDate(p).replace(/ \d{4}$/,'')], ['تراكمي الشهر', fmt(mtd), vs(mtd, pm, 'عن نفس الأيام')], ['متوسط أيام العمل', fmt(wd ? mtd/wd : 0), 'خلال ' + wd + ' يوم عمل']] },
+      { k:'kpi', only:'screen', items:[['مبيعات اليوم', fmt(t), vs(t, pt, 'عن ' + dmy(p))], ['يوم المقارنة', fmt(pt), longDate(p).replace(/ \d{4}$/,'')], ['تراكمي الشهر', fmt(mtd), vs(mtd, pm, 'عن نفس الأيام')], ['متوسط المبيعات اليومي', fmt(wd ? mtd/wd : 0), 'خلال ' + wd + ' يوم عمل']] },
       { k:'table', cls:'daily', fix:2, groups:[['مبيعات اليوم',4],['تراكمي الشهر',3]], cols:[['م'],['القسم'],[dayMonth(d),'n'],[dayMonth(p),'n'],['التغير','n'],['اتجاه التغير','n'],[MONTHS[+d.slice(5,7)-1],'n'],[S.cmp === 'year' ? mName(p) : MONTHS[+p.slice(5,7)-1],'n'],['اتجاه التغير','n']], rows, foot:['', 'الإجمالي', t, pt, delta(t-pt), change(t,pt), mtd, pm, change(mtd,pm)] },
-      { k:'pairs', only:'paper', items:[['أيام العمل', String(wd)], ['متوسط أيام العمل', fmt(wd ? mtd/wd : 0)], ...(D.depts.includes(ZAHAL) ? [['كمية إنتاج زحل لليوم', fmt(D.metres(d),1) + ' م³'], ['كمية إنتاج زحل للشهر', fmt(mRange(a,d),1) + ' م³']] : [])] },
+      { k:'pairs', only:'paper', items:[['متوسط أيام العمل', String(wd)], ['متوسط المبيعات اليومي', fmt(wd ? mtd/wd : 0)], ...(D.depts.includes(ZAHAL) ? [['كمية إنتاج زحل لليوم', fmt(D.metres(d),1) + ' م³'], ['كمية إنتاج زحل للشهر', fmt(mRange(a,d),1) + ' م³']] : [])] },
       facts.length && { k:'facts', only:'screen', title:'أبرز ما في اليوم', items:facts } ] };
   },
   monthly(){
     const a = S.month+'-01', b = ym(D.last) === S.month ? D.last : mEnd(a), c = against(a,b), t = D.range(a,b), pt = c ? D.range(c[0],c[1]) : 0, days = D.days(a,b);
     return { title:'مبيعات ' + mName(a), sub:b !== mEnd(a) ? 'حتى ' + longDate(b) : 'الشهر كامل', file:'التقرير الشهري ' + S.month, sign:true, bar:'تقرير ' + 'مبيعات ' + mName(a), meta:[['من', dmy(a)],['إلى', dmy(b)],['المقارنة', c ? mName(c[0]) : 'لا توجد']], blocks:[
       missNote(c) && { k:'note', text:missNote(c) },
-      { k:'kpi', items:[['إجمالي الشهر', fmt(t), vs(t,pt,'عن نفس الأيام من ' + (c ? mName(c[0]) : ''))], ['متوسط أيام العمل', fmt(days.length ? t/days.length : 0)], ['أيام العمل', String(days.length)]] },
+      { k:'kpi', items:[['إجمالي الشهر', fmt(t), vs(t,pt,'عن نفس الأيام من ' + (c ? mName(c[0]) : ''))], ['متوسط المبيعات اليومي', fmt(days.length ? t/days.length : 0)], ['أيام العمل', String(days.length)]] },
       deptTable(a,b,c), trend(a,b), mixTable(a,b) ] };
   },
   period(){
@@ -495,9 +495,9 @@ const REP = {
     const g = useDepts(q => D.range(a,b,q)).map(q => { const x = byMonth(a,b,q); return [q, M.map(m => x.get(m)||0)]; }), k = v => text(Math.abs(v) < 50 ? '–' : fmt(v/1000, Math.abs(v) < 1e4 ? 1 : 0),'n');
     return { title:a.slice(5) === '01-01' && (b === D.last || b.slice(5) === '12-31') && a.slice(0,4) === b.slice(0,4) ? 'مبيعات عام ' + a.slice(0,4) : 'مبيعات الفترة', sub:rangeText(a,b), file:`تقرير فترة ${a} ${b}`, sign:true, bar:'تقرير المبيعات للفترة', meta:[['من', dmy(a)],['إلى', dmy(b)],['أيام العمل', String(days.length)]], blocks:[
       missNote(c) && { k:'note', text:missNote(c) },
-      { k:'kpi', items:[['إجمالي الفترة', fmt(t), vs(t,pt,'عن فترة المقارنة')], ['متوسط أيام العمل', fmt(days.length ? t/days.length : 0)], ['أيام العمل', String(days.length)]] },
+      { k:'kpi', items:[['إجمالي الفترة', fmt(t), vs(t,pt,'عن فترة المقارنة')], ['متوسط المبيعات اليومي', fmt(days.length ? t/days.length : 0)], ['أيام العمل', String(days.length)]] },
       deptTable(a,b,c), trend(a,b),
-      M.length > 1 && { k:'table', title:'الشهور', cols:[['الشهر'],['المبيعات','n'],['أيام العمل','n'],['متوسط أيام العمل','n'],['عن الشهر السابق','n'],...(anyPy ? [['العام السابق','n'],['اتجاه التغير','n']] : [])], rows:mrows.map(r => [mName(r.m), text(fmt(r.v),'n key'), text(String(r.w),'n'), r.w ? r.v/r.w : 0, change(r.v,r.before), ...(anyPy ? [r.py||0, change(r.v,r.py)] : [])]), foot:['الإجمالي', t, text(String(days.length),'n'), days.length ? t/days.length : 0, null, ...(anyPy ? [sum(mrows.map(r => r.py||0)), null] : [])] },
+      M.length > 1 && { k:'table', title:'الشهور', cols:[['الشهر'],['المبيعات','n'],['أيام العمل','n'],['متوسط المبيعات اليومي','n'],['عن الشهر السابق','n'],...(anyPy ? [['العام السابق','n'],['اتجاه التغير','n']] : [])], rows:mrows.map(r => [mName(r.m), text(fmt(r.v),'n key'), text(String(r.w),'n'), r.w ? r.v/r.w : 0, change(r.v,r.before), ...(anyPy ? [r.py||0, change(r.v,r.py)] : [])]), foot:['الإجمالي', t, text(String(days.length),'n'), days.length ? t/days.length : 0, null, ...(anyPy ? [sum(mrows.map(r => r.py||0)), null] : [])] },
       M.length > 1 && M.length < 14 && { k:'table', grid:true, title:'الأقسام في كل شهر', sub:'بالألف ريال', cols:[['القسم'], ...M.map(m => [M.length > 12 ? +m.slice(5)+'/'+m.slice(2,4) : MONTHS[+m.slice(5)-1],'n']), ['الإجمالي','n']], rows:g.map(x => [x[0], ...x[1].map(k), text(fmt(sum(x[1])/1000),'n key')]), foot:['الإجمالي', ...M.map((m,i) => k(sum(g.map(x => x[1][i])))), text(fmt(t/1000),'n')] },
       mixTable(a,b) ] };
   },
