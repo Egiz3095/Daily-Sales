@@ -6,12 +6,18 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#ffffff">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'none'">
 <title>مجموعة العساف | المبيعات اليومية</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2337424b'/%3E%3Cpath d='M9 23v-7M16 23V9M23 23v-11' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:Cairo;font-weight:400;font-display:swap;src:url(fonts/cairo-arabic-400.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Cairo;font-weight:500;font-display:swap;src:url(fonts/cairo-arabic-500.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Cairo;font-weight:600;font-display:swap;src:url(fonts/cairo-arabic-600.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Cairo;font-weight:700;font-display:swap;src:url(fonts/cairo-arabic-700.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Cairo;font-weight:400;font-display:swap;src:url(fonts/cairo-latin-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-200B,U+2010-206F,U+20AC,U+2212}
+@font-face{font-family:Cairo;font-weight:500;font-display:swap;src:url(fonts/cairo-latin-500.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-200B,U+2010-206F,U+20AC,U+2212}
+@font-face{font-family:Cairo;font-weight:600;font-display:swap;src:url(fonts/cairo-latin-600.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-200B,U+2010-206F,U+20AC,U+2212}
+@font-face{font-family:Cairo;font-weight:700;font-display:swap;src:url(fonts/cairo-latin-700.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-200B,U+2010-206F,U+20AC,U+2212}
 :root,.sheet{color-scheme:light;--page:#fff;--card:#fff;--soft:#f6f8f8;--ink:#1e2b31;--ink2:#667580;--line:#e5eaec;--base:#c3cdd1;--acc:#37424b;--accsoft:#f1f3f4;--s1:#8996a1;--up:#137a45;--down:#c02a30;--warn:#6b5318;--warnbg:#fbf6e8}
 :root[data-theme=dark]{color-scheme:dark;--page:#151b1e;--card:#151b1e;--soft:#1d2529;--ink:#e6ecee;--ink2:#9babb2;--line:#2a3439;--base:#47555c;--acc:#c9d2d8;--accsoft:#232b30;--s1:#7c8993;--up:#74c69c;--down:#ec9396;--warn:#e6cf94;--warnbg:#2c2717}
 *{box-sizing:border-box}[hidden]{display:none!important}
@@ -172,6 +178,16 @@ table.daily thead tr.grp th:nth-child(4),table.daily thead tr:nth-child(2) th:nt
 table.daily tfoot td:nth-child(2){font-weight:700}
 table.daily thead th:first-child,.sheet table.daily thead tr.grp th:first-child{padding-inline:4px;text-align:center}
 .sheet .letter td:first-child{white-space:nowrap}
+/* اليوميات */
+.files{display:grid;gap:18px}.fbar{display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap}a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}a.btn.go{color:var(--page)}
+.ftab td:first-child,.ftab th:first-child{width:42px;padding-inline:4px;text-align:center}.ftab td:nth-child(3){width:130px}.ftab td:last-child{width:128px}.ftab .btn{white-space:nowrap}
+.flist{list-style:none;margin:0;padding:0}.flist li{display:flex;gap:4px 10px;align-items:center;flex-wrap:wrap;padding:2px 0}.flist .mute{font-size:13px;white-space:nowrap}
+.link{background:none;border:0;padding:4px 0;text-decoration:underline;text-underline-offset:4px;text-align:start;overflow-wrap:anywhere}
+.ic{background:none;border:1px solid var(--line);border-radius:5px;min-width:30px;height:30px;padding:0;font-size:11px;color:var(--ink2)}.ic:hover{border-color:var(--base);color:var(--ink)}.ic:disabled{opacity:.35;cursor:default}.ic.del{font-size:18px;line-height:1}.ic.del:hover{color:var(--down);border-color:var(--down)}
+#main .ftab tr.over td{background:var(--accsoft);box-shadow:inset 0 0 0 1px var(--acc)}
+@media screen and (max-width:860px){.ftab,.ftab tbody{display:block;border:0}.ftab thead{display:none}.ftab tr{display:grid;grid-template-columns:1fr auto;gap:2px 10px;border:1px solid var(--base);border-radius:6px;padding:10px 12px;margin-bottom:10px;align-items:center}.ftab td{border:0!important;padding:2px 0!important;width:auto!important;background:none!important;text-align:start!important}.ftab td:first-child{display:none}.ftab td:nth-child(2){grid-area:1/1}.ftab td:nth-child(3){grid-area:2/1;color:var(--ink2)}.ftab td:nth-child(5){grid-area:1/2/3/3}.ftab td:nth-child(4){grid-area:3/1/4/3}}
+#preview.ghost{inset:auto;top:0;left:0;width:1000px;height:900px;opacity:0;pointer-events:none;z-index:-1}
+.sheet table.idx td:first-child,.sheet table.idx th:first-child{width:40px;padding-inline:4px;text-align:center}.sheet table.idx td:nth-child(2){font-weight:600}
 @media screen and (max-width:860px){.figs{grid-template-columns:1fr 1fr}.fig.lead{grid-column:1/-1}.fig:not(.lead){border-top:1px solid var(--line)}.fig .v{font-size:19px}.fig{padding:11px 13px}.facts{grid-template-columns:1fr}.facts dt{border-inline-end:0}.facts dd{border-top:0}table.daily td:nth-child(2){white-space:nowrap}}
 
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -388,6 +404,7 @@ function unit(b){
   if (b.k === 'kpi') return h('div',{class:'figs',style:'--c:' + (b.items.length-1)}, b.items.map((i,n) => h('div',{class:'fig' + (n ? '' : ' lead')}, h('div',{class:'l'},i[0]), h('div',{class:'v'},i[1]), i[2] && h('div',{class:'s'}, i[2] instanceof Function ? i[2]() : i[2]))));
   if (b.k === 'note') return h('div',{class:'note'}, b.text);
   if (b.k === 'plot') { const p = h('div',{class:'plot'}); p._draw = b.draw; return frame(b, p); }
+  if (b.k === 'files') return filesView();
   if (b.k === 'pairs') { const t = h('tbody',{}); for (let i = 0; i < b.items.length; i += 2) t.append(h('tr',{}, b.items.slice(i,i+2).map(x => [h('td',{},x[0]), h('td',{},x[1])]))); return h('table',{class:'pairs'}, t); }
   if (b.k === 'facts') return frame(b, h('dl',{class:'facts'}, b.items.map(i => [h('dt',{},i[0]), h('dd',{},i[1])])));
   if (b.k === 'list') return frame(b, h('ul',{class:'list'}, b.items.map(i => h('li',{}, h('b',{},i[0]), h('span',{},i[1])))));
@@ -398,7 +415,7 @@ function unit(b){
 const drawPlots = root => root.querySelectorAll('.plot').forEach(p => { const W = Math.max(280, p.clientWidth - parseFloat(getComputedStyle(p).paddingLeft)*2); p.replaceChildren(p._draw(Math.round(W), !!p.closest('.sheet'))); });
 
 /* ---------- التقارير ---------- */
-const NAV = [['daily','اليومي'],['monthly','الشهري'],['period','فترة أو سنة'],['dept','تقرير قسم'],['zahal','زحل'],['tx','بحث الحركات'],['check','مراجعة البيانات']];
+const NAV = [['daily','اليومي'],['files','اليوميات'],['monthly','الشهري'],['period','فترة أو سنة'],['dept','تقرير قسم'],['zahal','زحل'],['tx','بحث الحركات'],['check','مراجعة البيانات']];
 const rangeText = (a, b) => 'من ' + dmy(a) + ' إلى ' + dmy(b);
 const byMonth = (a, b, q) => { const m = new Map(); D.days(a,b).forEach(d => m.set(ym(d), (m.get(ym(d))||0) + D.val(d,q))); return m; };
 const monthsOf = (a, b) => [...new Set(span(a,b).map(ym))];
@@ -491,6 +508,7 @@ const REP = {
       M.length > 1 && { k:'table', title:'الشهور', cols:[['الشهر'],['المبيعات','n'],['عن الشهر السابق','n']], rows:M.map((m,i) => [mName(m), text(fmt(bm.get(m)||0),'n key'), change(bm.get(m)||0, i ? bm.get(M[i-1])||0 : 0)]), foot:['الإجمالي', t, null] },
       txTable(tx, q === ZAHAL) ] };
   },
+  files(){ return { title:'اليوميات', sub:longDate(S.day), file:'', blocks:[{ k:'files', only:'screen' }] }; },
   check(){
     const al = alerts(), y = D.last.slice(0,4) + '-01-01';
     return { title:'مراجعة البيانات', sub:'حتى ' + longDate(D.last), file:'مراجعة البيانات ' + D.last, blocks:[ al.length ? { k:'list', items:al } : { k:'note', text:'لا توجد ملاحظات على البيانات.' }, otherCenters(y, D.last) ] };
@@ -530,9 +548,11 @@ function rangeFilters(){
   const P = [['هذا الشهر',mStart(L),L],['الشهر السابق',mStart(prevMonth(L)),mEnd(prevMonth(L))],['هذا الربع',y+'-'+qs+'-01',L],['عام '+y,y+'-01-01',L],...(D.first < y ? [['عام '+(y-1),(y-1)+'-01-01',(y-1)+'-12-31']] : [])];
   return [date('من','from'), date('إلى','to'), P.map(p => h('button',{class:'btn','aria-pressed':String(S.from === p[1] && S.to === p[2]),onclick:() => { S.from = p[1]; S.to = p[2]; render(); }},p[0]))];
 }
+const dayPick = () => { const b = D.list.filter(x => x < S.day).pop(), n = D.list.find(x => x > S.day); return [h('button',{class:'btn',disabled:!b,onclick:() => { S.day = b; render(); }},'اليوم السابق'), date('تاريخ التقرير','day'), h('button',{class:'btn',disabled:!n,onclick:() => { S.day = n; render(); }},'اليوم التالي')]; };
 const FIL = {
   check:() => [],
-  daily(){ const b = D.list.filter(x => x < S.day).pop(), n = D.list.find(x => x > S.day); return [h('button',{class:'btn',disabled:!b,onclick:() => { S.day = b; render(); }},'اليوم السابق'), date('تاريخ التقرير','day'), h('button',{class:'btn',disabled:!n,onclick:() => { S.day = n; render(); }},'اليوم التالي'), cmpPick('الشهر السابق')]; },
+  files:() => dayPick(),
+  daily:() => [...dayPick(), cmpPick('الشهر السابق'), h('button',{class:'btn',onclick:() => { S.page = 'files'; render(); }},'يوميات اليوم')],
   monthly:() => [pick('الشهر','month',[...new Set(D.list.map(ym))].reverse().map(m => [m,mName(m)])), cmpPick('الشهر السابق')],
   period:() => [...rangeFilters(), cmpPick('الفترة السابقة')],
   dept:() => [pick('القسم','dept',D.depts.map(d => [d,d])), ...rangeFilters(), cmpPick('الفترة السابقة')],
@@ -542,7 +562,7 @@ const FIL = {
 
 /* ---------- العرض ---------- */
 const clean = r => { r.blocks = r.blocks.filter(b => b && b.k); return r; };
-function paint(){ hideTip(); R = clean(REP[S.page]()); $('title').textContent = R.title; $('sub').textContent = R.sub; document.title = R.title + ' | ' + ORG; const m = $('main'); m.replaceChildren(...R.blocks.filter(b => b.only !== 'paper').map(b => { return unit(b); })); drawPlots(m); }
+function paint(){ hideTip(); R = clean(REP[S.page]()); $('title').textContent = R.title; $('sub').textContent = R.sub; document.title = R.title + ' | ' + ORG; $('open').hidden = $('csv').hidden = S.page === 'files'; const m = $('main'); m.replaceChildren(...R.blocks.filter(b => b.only !== 'paper').map(b => { return unit(b); })); drawPlots(m); }
 function render(keep){
   if (!keep) S.show = 100;
   $('nav').replaceChildren(...NAV.filter(i => i[0] !== 'zahal' || D.depts.includes(ZAHAL)).map(i => h('button',{'aria-current':S.page === i[0] ? 'page' : null,onclick:() => { S.page = i[0]; $('shell').classList.remove('open'); render(); scrollTo(0,0); }}, i[1])));
@@ -599,8 +619,148 @@ $('pprev').addEventListener('click', () => turn(-1)); $('pnext').addEventListene
 $('pprint').addEventListener('click', () => { const t = document.title; document.title = R.file; print(); document.title = t; });
 addEventListener('keydown', e => { if ($('preview').hidden) return; if (e.key === 'Escape') closePreview(); if (P.book && e.key === 'ArrowLeft' && !$('pnext').disabled) turn(1); if (P.book && e.key === 'ArrowRight' && !$('pprev').disabled) turn(-1); });
 addEventListener('resize', () => { if (!$('preview').hidden) view(); });
+/* ---------- اليوميات: ملفات كل قسم ودمجها في ملف واحد ---------- */
+/* الملفات محفوظة في متصفح هذا الجهاز فقط (IndexedDB)، ولا تُرسل إلى أي موقع */
+const GENERAL = 'مرفقات عامة';
+const FDB = {
+  db:null,
+  open(){ return this.db || (this.db = new Promise((ok, no) => { const q = indexedDB.open('sales-files', 1); q.onupgradeneeded = () => q.result.createObjectStore('files', { keyPath:'id', autoIncrement:true }).createIndex('day','day'); q.onsuccess = () => ok(q.result); q.onerror = () => { this.db = null; no(q.error); }; })); },
+  async run(mode, f){ const db = await this.open(); return new Promise((ok, no) => { const t = db.transaction('files', mode), r = f(t.objectStore('files')); t.oncomplete = () => ok(r && r.result); t.onerror = t.onabort = () => no(t.error); }); },
+  async day(d){ const l = await this.run('readonly', s => s.index('day').getAll(d)); return l.sort((a,b) => a.pos-b.pos || a.id-b.id); },
+  put(x){ return this.run('readwrite', s => s.put(x)); }, del(id){ return this.run('readwrite', s => s.delete(id)); }
+};
+const size = n => n >= 1048576 ? (n/1048576).toFixed(1) + ' م.ب' : Math.max(1, Math.round(n/1024)) + ' ك.ب';
+const pagesWord = n => n === 1 ? 'صفحة واحدة' : n === 2 ? 'صفحتان' : n <= 10 ? n + ' صفحات' : n + ' صفحة';
+/* ترتيب الأقسام مثل التقرير اليومي: الأكبر مبيعات في اليوم أولًا */
+const fileOrder = d => { const a = mStart(d); return D.depts.slice().sort((x,y) => D.val(d,y)-D.val(d,x) || D.range(a,d,y)-D.range(a,d,x)).concat(GENERAL); };
+async function kindOf(f){
+  const b = new Uint8Array(await f.slice(0,1024).arrayBuffer()), t = String.fromCharCode(...b);
+  return t.includes('%PDF-') ? 'pdf' : b[0] === 0xFF && b[1] === 0xD8 ? 'image' : t.startsWith('\x89PNG') ? 'image' : null;
+}
+const FV = { day:'', busy:false, url:null, msg:null };
+function filesView(){
+  const root = h('div',{class:'files'}); if (FV.day !== S.day) { FV.day = S.day; clearOut(); } fillFiles(root); return root;
+}
+const clearOut = () => { if (FV.url) URL.revokeObjectURL(FV.url); FV.url = null; FV.msg = null; };
+async function addFiles(dept, list, root){
+  const day = S.day, have = (await FDB.day(day)).filter(x => x.dept === dept), bad = []; let pos = have.length ? Math.max(...have.map(x => x.pos)) + 1 : 0, dup = 0;
+  clearOut(); try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch(e){}
+  for (const f of [...list].sort((a,b) => a.name.localeCompare(b.name,'ar',{numeric:true}))) {
+    if (have.some(x => x.name === f.name && x.size === f.size)) { dup++; continue; }
+    const kind = await kindOf(f); if (!kind) { bad.push(f.name + ' (ليس PDF أو صورة)'); continue; }
+    try { await FDB.put({ day, dept, name:f.name, size:f.size, kind, pos:pos++, blob:new Blob([await f.arrayBuffer()], { type:kind === 'pdf' ? 'application/pdf' : f.type }) }); }
+    catch (e) { bad.push(f.name + ' (لا توجد مساحة كافية في المتصفح)'); }
+  }
+  if (bad.length || dup) FV.msg = [bad.length ? 'لم تتم إضافة: ' + bad.join('، ') + '.' : '', dup ? 'ملفات مضافة من قبل: ' + dup + '.' : ''].join(' ').trim();
+  fillFiles(root);
+}
+async function fillFiles(root){
+  const d = S.day; let all;
+  try { all = await FDB.day(d); } catch (e) { root.replaceChildren(h('div',{class:'note'},'المتصفح لا يسمح بحفظ الملفات. افتح الداشبورد في نافذة عادية، وليس نافذة خاصة.')); return; }
+  if (d !== S.day) return;
+  const miss = D.depts.filter(q => Math.abs(D.val(d,q)) >= .5 && !all.some(x => x.dept === q));
+  const again = () => { clearOut(); fillFiles(root); };
+  const swap = async (l, i, j) => { const a = l[i], b = l[j]; l.forEach((x,n) => x.pos = n); [a.pos, b.pos] = [b.pos, a.pos]; for (const x of l) await FDB.put(x); again(); };
+  const row = (q, n) => {
+    const l = all.filter(x => x.dept === q), v = q === GENERAL ? 0 : D.val(d,q);
+    const inp = h('input',{type:'file',multiple:true,accept:'application/pdf,image/jpeg,image/png',hidden:true,onchange:e => { addFiles(q, [...e.target.files], root); e.target.value = ''; }});
+    const tr = h('tr',{class:n % 2 ? 'z' : null}, h('td',{class:'n mute'}, n+1), h('td',{class:'key'}, q), h('td',{class:'n'}, q === GENERAL ? '' : v ? fmt(v) : '–'),
+      h('td',{}, l.length ? h('ul',{class:'flist'}, l.map((x,i) => h('li',{}, h('button',{class:'link',title:'فتح الملف',onclick:() => { const u = URL.createObjectURL(x.blob); window.open(u,'_blank'); setTimeout(() => URL.revokeObjectURL(u), 60000); }}, x.name), h('span',{class:'mute'}, size(x.size)),
+        l.length > 1 && [h('button',{class:'ic','aria-label':'تقديم ' + x.name,title:'لأعلى',disabled:!i,onclick:() => swap(l,i,i-1)},'▲'), h('button',{class:'ic','aria-label':'تأخير ' + x.name,title:'لأسفل',disabled:i === l.length-1,onclick:() => swap(l,i,i+1)},'▼')],
+        h('button',{class:'ic del','aria-label':'حذف ' + x.name,title:'حذف',onclick:async () => { if (confirm('حذف الملف «' + x.name + '» من ' + q + '؟')) { await FDB.del(x.id); again(); } }},'×')))) : h('span',{class:miss.includes(q) ? 'down' : 'mute'}, miss.includes(q) ? 'لم تُرفع اليومية' : 'لا توجد ملفات')),
+      h('td',{class:'n'}, inp, h('button',{class:'btn',onclick:() => inp.click()}, l.length ? 'إضافة ملف' : 'رفع')));
+    tr.addEventListener('dragover', e => { e.preventDefault(); tr.classList.add('over'); }); tr.addEventListener('dragleave', () => tr.classList.remove('over'));
+    tr.addEventListener('drop', e => { e.preventDefault(); tr.classList.remove('over'); addFiles(q, [...e.dataTransfer.files], root); }); return tr;
+  };
+  const name = 'ملف المبيعات ' + d + '.pdf', state = h('span',{class:'mute',role:'status'}, all.length ? 'عدد الملفات: ' + all.length + '، الحجم ' + size(sum(all.map(x => x.size))) : 'ارفع ملفات الأقسام أولًا');
+  const go = h('button',{class:'btn go',disabled:!all.length || FV.busy,onclick:async () => {
+    clearOut(); FV.busy = true; go.disabled = true;
+    try { const r = await buildBook(d, all, t => { state.textContent = t; }); FV.url = URL.createObjectURL(new Blob([r.bytes],{type:'application/pdf'})); FV.pages = r.pages; FV.size = r.bytes.length; }
+    catch (e) { console.error(e); FV.msg = e && e.user ? e.user : 'تعذر تجهيز الملف. أعد المحاولة، ولو تكرر الخطأ جرّب بملفات أقل.'; }
+    FV.busy = false; if (S.page === 'files' && S.day === d) fillFiles(root); else clearOut();
+  }},'إخراج الملف الكامل');
+  root.replaceChildren(...[
+    h('div',{class:'fbar'}, FV.url ? [h('b',{},'الملف جاهز: ' + pagesWord(FV.pages) + '، ' + size(FV.size)), h('a',{class:'btn go',href:FV.url,download:name},'تنزيل الملف'), h('a',{class:'btn',href:FV.url,target:'_blank'},'فتح وطباعة')] : [go, state]),
+    FV.msg && h('div',{class:'note',role:'alert'}, FV.msg),
+    miss.length > 0 && all.length > 0 && h('div',{class:'note'}, 'أقسام لها مبيعات ولم تُرفع يوميتها: ' + miss.join('، ') + '. يمكنك إخراج الملف بدونها، وسيظهر ذلك في الفهرس.'),
+    h('div',{class:'scroll'}, h('table',{class:'ftab'}, h('thead',{}, h('tr',{}, ['م','القسم','مبيعات اليوم','الملفات',''].map(x => h('th',{scope:'col'},x)))), h('tbody',{}, fileOrder(d).map(row)))),
+    h('p',{class:'mute'}, 'يقبل PDF وصور JPG وPNG، ويمكنك سحب الملفات وإفلاتها على سطر القسم. الملفات محفوظة على هذا الجهاز وهذا المتصفح فقط.')].filter(Boolean));
+}
+
+/* تحويل ورقة التقرير إلى صورة بنفس شكلها المطبوع */
+const asData = b => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsDataURL(b); });
+const grab = async u => { const r = await fetch(u); if (!r.ok) throw new Error(u); return asData(await r.blob()); };
+let paperCss = null;
+async function sheetImage(sheet){
+  if (!paperCss) { let css = document.querySelector('style').textContent; for (const u of new Set([...css.matchAll(/url\((fonts\/[^)]+)\)/g)].map(m => m[1]))) css = css.split('url(' + u + ')').join('url(' + await grab(u) + ')'); paperCss = { css, logo:logoOk ? await grab(LOGO) : null }; }
+  const c = sheet.cloneNode(true); c.style.boxShadow = 'none'; c.querySelectorAll('img').forEach(i => i.setAttribute('src', paperCss.logo));
+  const wrap = document.createElement('div'); wrap.setAttribute('dir','rtl'); wrap.setAttribute('style','font:16px/1.6 Cairo,"Segoe UI",Tahoma,sans-serif;width:794px;height:1123px;overflow:hidden;background:#fff'); wrap.append(c);
+  const x = new XMLSerializer().serializeToString(wrap), st = '<style>' + paperCss.css.replace(/&/g,'&amp;').replace(/</g,'&lt;') + '</style>';
+  const img = new Image(); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="794" height="1123"><foreignObject width="794" height="1123">' + x.replace('>', '>' + st.replace('<style>','<style xmlns="http://www.w3.org/1999/xhtml">')) + '</foreignObject></svg>');
+  await img.decode(); await new Promise(r => setTimeout(r, 150));
+  const k = 2.6, cv = document.createElement('canvas'); cv.width = 794*k; cv.height = 1123*k; const g = cv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0,0,cv.width,cv.height); g.drawImage(img,0,0,cv.width,cv.height);
+  return blobOf(cv,'image/png');
+}
+const blobOf = (cv, t, q) => new Promise((ok, no) => cv.toBlob(async b => b ? ok(new Uint8Array(await b.arrayBuffer())) : no(new Error('canvas')), t, q));
+/* يرسم تقريرًا خارج الشاشة بنفس محرك الورق ثم يعيد كل شيء كما كان */
+function offPaper(rep, use){
+  const keep = R, box = $('preview'); R = clean(rep); P.det = false; box.classList.add('ghost'); box.hidden = false;
+  try { compose(); $('paper').style.setProperty('--z',1); return use([...$('paper').children]); } finally { box.hidden = true; box.classList.remove('ghost'); $('paper').replaceChildren(); R = keep; }
+}
+/* شريط أعلى كل صفحة: القسم، التاريخ، ورقم الصفحة */
+async function strip(w, right, mid, left){
+  const k = 3, H = 22, cv = document.createElement('canvas'); cv.width = Math.round(w*k); cv.height = H*k; const g = cv.getContext('2d'); g.scale(k,k); g.fillStyle = '#eef0f2'; g.fillRect(0,0,w,H); g.fillStyle = '#37424b'; g.fillRect(0,H-1.2,w,1.2);
+  g.direction = 'rtl'; g.textBaseline = 'middle'; g.font = '700 11px Cairo,Tahoma'; g.textAlign = 'right'; g.fillText(right, w-16, H/2); g.font = '400 10px Cairo,Tahoma'; g.textAlign = 'center'; g.fillText(mid, w/2, H/2); g.textAlign = 'left'; g.fillText(left, 16, H/2);
+  return blobOf(cv,'image/png');
+}
+const loadLib = () => window.PDFLib ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'pdf-lib.min.js'; s.onload = ok; s.onerror = () => no({ user:'تعذر تحميل أداة الدمج. تأكد من الإنترنت ثم أعد المحاولة.' }); document.head.append(s); });
+async function buildBook(d, all, tell){
+  tell('جارٍ قراءة الملفات'); await loadLib(); await document.fonts.ready; const L = PDFLib, doc = await L.PDFDocument.create(), A = 595.28, B = 841.89, SH = 22, parts = [];
+  for (const q of fileOrder(d)) { const l = all.filter(x => x.dept === q); if (!l.length) continue; const part = { q, files:l, pages:[] };
+    for (const [i,x] of l.entries()) { const tag = l.length > 1 ? q + ' (ملف ' + (i+1) + ' من ' + l.length + ')' : q;
+      try {
+        if (x.kind === 'pdf') { const src = await L.PDFDocument.load(await x.blob.arrayBuffer()); src.getPageIndices().forEach(n => part.pages.push({ src, n, tag })); }
+        else { const bm = await createImageBitmap(x.blob), k = Math.min(1, 2600/Math.max(bm.width,bm.height)), cv = document.createElement('canvas'); cv.width = bm.width*k; cv.height = bm.height*k; const g = cv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0,0,cv.width,cv.height); g.drawImage(bm,0,0,cv.width,cv.height); part.pages.push({ img:await blobOf(cv,'image/jpeg',.88), w:cv.width, h:cv.height, tag }); }
+      } catch (e) { throw { user:'تعذر قراءة الملف «' + x.name + '» في ' + q + (/encrypt/i.test(String(e)) ? '، لأنه محمي بكلمة مرور.' : '. قد يكون تالفًا.') + ' احذفه أو استبدله ثم أعد المحاولة.' }; }
+    } parts.push(part); }
+  /* الفهرس: يُرسم مرة لمعرفة عدد صفحاته ثم مرة بالأرقام الصحيحة */
+  const listed = fileOrder(d).filter(q => parts.some(p => p.q === q) || q !== GENERAL && Math.abs(D.val(d,q)) >= .5), rep = REP.daily();
+  const index = first => { let at = first; return { title:'فهرس الملفات', sub:longDate(d), roomy:true, bar:'ملف مبيعات يوم ' + longDate(d), meta:[['اليوم', DAYS[wday(d)]],['التاريخ', dmy(d)],['الصفحات', String(first-1+sum(parts.map(p => p.pages.length)))]], blocks:[{ k:'table', cls:'idx', cols:[['م'],['المحتوى'],['مبيعات اليوم','n'],['عدد الصفحات','n'],['من صفحة','n']],
+    rows:[[text('','n'),'التقرير اليومي', D.val(d), text(String(repN),'n'), text('1','n')], ...listed.map((q,i) => { const p = parts.find(x => x.q === q), r = [text(String(i+1),'n'), q, q === GENERAL ? text('','n') : text(D.val(d,q) ? fmt(D.val(d,q)) : '–','n'), p ? text(String(p.pages.length),'n') : text('لا يوجد ملف','n down'), text(p ? String(at) : '–','n key')]; if (p) { p.at = at; at += p.pages.length; } return r; })] }] }; };
+  const clones = s => s.map(x => x.cloneNode(true)), repS = offPaper(rep, clones), repN = repS.length, idxN = offPaper(index(repN+1), s => s.length);
+  const spots = [], idxS = offPaper(index(repN+idxN+1), s => { s.forEach((x,i) => { const o = x.getBoundingClientRect(); x.querySelectorAll('table.idx tbody tr').forEach(tr => { const r = tr.getBoundingClientRect(); spots.push({ i, name:tr.children[1].textContent, x:r.left-o.left, y:r.top-o.top, w:r.width, h:r.height, s:A/o.width }); }); }); return clones(s); });
+  const total = repN + idxN + sum(parts.map(p => p.pages.length)), out = []; let no = 0;
+  tell('جارٍ تجهيز التقرير والفهرس');
+  for (const s of [...repS, ...idxS]) { no++; s.querySelector('.pg').textContent = 'صفحة ' + no + ' من ' + total; const im = await doc.embedPng(await sheetImage(s)), pg = doc.addPage([A,B]); pg.drawImage(im,{x:0,y:0,width:A,height:B}); out.push(pg); }
+  for (const p of parts) for (const x of p.pages) {
+    no++; tell('جارٍ تجهيز صفحة ' + no + ' من ' + total); let pg, w, hh, rot = 0, box;
+    if (x.src) { try { [pg] = await doc.copyPages(x.src,[x.n]); } catch (e) { throw { user:'صفحة تالفة في ملفات ' + p.q + '. استبدل الملف ثم أعد المحاولة.' }; } doc.addPage(pg); rot = ((pg.getRotation().angle % 360) + 360) % 360; box = pg.getCropBox(); [w, hh] = rot % 180 ? [box.height, box.width] : [box.width, box.height]; }
+    else { w = x.w; hh = x.h; pg = doc.addPage([A,B]); }
+    const [W, H] = w > hh*1.02 ? [B,A] : [A,B], k = Math.min(W/w, (H-SH)/hh), sx = (W-w*k)/2, sy = (H-SH-hh*k)/2, im = await doc.embedPng(await strip(W, x.tag, longDate(d), 'صفحة ' + no + ' من ' + total));
+    if (!x.src) { pg.setSize(W,H); pg.drawImage(await doc.embedJpg(x.img),{x:sx,y:sy,width:w*k,height:hh*k}); pg.drawImage(im,{x:0,y:H-SH,width:W,height:SH}); }
+    else {
+      /* نفس الصفحة الأصلية بمقاس A4 مع مساحة للشريط أعلى الصفحة كما تُقرأ، مهما كان دورانها */
+      const bx = box.x*k, by = box.y*k, T = sy+SH;
+      const m = rot === 0 ? [bx-sx, by-sy, W, H] : rot === 90 ? [bx-T, by-sx, H, W] : rot === 180 ? [bx-sx, by-T, W, H] : [bx-sy, by-sx, H, W];
+      const at = rot === 0 ? [m[0], m[1]+H-SH] : rot === 90 ? [m[0]+SH, m[1]] : rot === 180 ? [m[0]+W, m[1]+SH] : [m[0]+H-SH, m[1]+W];
+      /* الشريط يُرسم قبل التصغير بمقاس مقسوم على نفس النسبة */
+      pg.drawImage(im,{ x:at[0]/k, y:at[1]/k, width:W/k, height:SH/k, rotate:L.degrees(rot) }); pg.scaleContent(k,k); pg.scaleAnnotations(k,k);
+      pg.setMediaBox(...m); pg.setCropBox(...m); pg.setBleedBox(...m); pg.setTrimBox(...m); pg.setArtBox(...m);
+    }
+    out.push(pg);
+  }
+  /* روابط الفهرس والعلامات الجانبية */
+  const to = n => doc.context.obj([out[n-1].ref, 'Fit']), marks = [['التقرير اليومي',1],['الفهرس',repN+1],...parts.map(p => [p.q,p.at])];
+  spots.forEach(s => { const m = s.name === 'التقرير اليومي' ? 1 : (parts.find(p => p.q === s.name)||{}).at; if (!m) return; const y = B-(s.y+s.h)*s.s;
+    out[repN+s.i].node.addAnnot(doc.context.register(doc.context.obj({ Type:'Annot', Subtype:'Link', Rect:[s.x*s.s, y, (s.x+s.w)*s.s, y+s.h*s.s], Border:[0,0,0], Dest:to(m) }))); });
+  const rootRef = doc.context.nextRef(), refs = marks.map(() => doc.context.nextRef());
+  marks.forEach((m,i) => doc.context.assign(refs[i], doc.context.obj({ Title:L.PDFHexString.fromText(m[0]), Parent:rootRef, Dest:to(m[1]), ...(i ? { Prev:refs[i-1] } : {}), ...(i < marks.length-1 ? { Next:refs[i+1] } : {}) })));
+  doc.context.assign(rootRef, doc.context.obj({ Type:'Outlines', First:refs[0], Last:refs[refs.length-1], Count:marks.length })); doc.catalog.set(L.PDFName.of('Outlines'), rootRef); doc.catalog.set(L.PDFName.of('PageMode'), L.PDFName.of('UseOutlines'));
+  doc.setTitle('ملف مبيعات ' + ORG + ' ' + dmy(d)); tell('جارٍ حفظ الملف'); return { bytes:await doc.save(), pages:out.length };
+}
+
 /* لو المستخدم ضغط Ctrl+P مباشرة، يطبع نفس الورق المصمم */
-addEventListener('beforeprint', () => { if ($('preview').hidden) openPreview(); });
+addEventListener('beforeprint', () => { if ($('preview').hidden && S.page !== 'files') openPreview(); });
 
 (async () => {
   let t = null; try { t = localStorage.getItem('sales-theme'); } catch(e){} setTheme(t || 'light');
