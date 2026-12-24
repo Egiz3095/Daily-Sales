@@ -140,6 +140,14 @@ table.daily tbody td:nth-child(6){font-weight:700}table.daily tr.sub td:nth-chil
 .sheet .grid th,.sheet .grid td{padding-inline:3px}.sheet .grid th:first-child,.sheet .grid td:first-child{padding-inline-start:7px}
 .sheet.roomy td{font-size:13.5px;padding-block:7.5px}.sheet.roomy th{font-size:12px}.sheet.roomy tr.sub td{font-size:12px;padding-block:0 7px}
 .sheet .facts dt,.sheet .facts dd{padding:6px 10px;font-size:12.5px}
+/* خطوط فاصلة بين كل الأعمدة والسطور */
+th,td,tbody tr:last-child td,tr.lead0 td{border:1px solid var(--base)}
+tfoot td{border:1px solid var(--base);border-top:2px solid var(--acc)}
+tr.lead0 td{padding-bottom:11px}tr.sub td{padding-block:7px}
+.sheet tr.lead0 td{padding-bottom:5.5px}.sheet tr.sub td{padding-block:4px}
+.sheet.roomy tr.lead0 td{padding-bottom:7.5px}.sheet.roomy tr.sub td{padding-block:4.5px}
+table.daily td:nth-child(6),table.daily thead tr.grp th:nth-child(3),table.daily thead tr:nth-child(2) th:nth-child(5){border-inline-start:2px solid var(--acc)}
+.facts,.facts dt,.facts dd{border-color:var(--base)}.fig{border-color:var(--base)}
 @media screen and (max-width:860px){.figs{grid-template-columns:1fr 1fr}.fig.lead{grid-column:1/-1}.fig:not(.lead){border-top:1px solid var(--line)}.fig .v{font-size:19px}.fig{padding:11px 13px}.facts{grid-template-columns:1fr}.facts dt{border-inline-end:0}.facts dd{border-top:0}table.daily td:first-child{white-space:nowrap}}
 
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
