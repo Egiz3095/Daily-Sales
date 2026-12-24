@@ -676,7 +676,7 @@ async function fillFiles(root){
     tr.addEventListener('dragover', e => { e.preventDefault(); tr.classList.add('over'); }); tr.addEventListener('dragleave', () => tr.classList.remove('over'));
     tr.addEventListener('drop', e => { e.preventDefault(); tr.classList.remove('over'); addFiles(q, [...e.dataTransfer.files], root); }); return tr;
   };
-  const name = 'ملف المبيعات ' + d + '.pdf', state = h('span',{class:'mute',role:'status'}, all.length ? 'عدد الملفات: ' + all.length + '، الحجم ' + size(sum(all.map(x => x.size))) : 'ارفع ملفات الأقسام أولًا');
+  const name = DAILY + ' ' + d + '.pdf', state = h('span',{class:'mute',role:'status'}, all.length ? 'عدد الملفات: ' + all.length + '، الحجم ' + size(sum(all.map(x => x.size))) : 'ارفع ملفات الأقسام أولًا');
   const go = h('button',{class:'btn go',disabled:!all.length || FV.busy,onclick:async () => {
     clearOut(); FV.busy = true; go.disabled = true;
     try { const r = await buildBook(d, all, t => { state.textContent = t; }); FV.url = URL.createObjectURL(new Blob([r.bytes],{type:'application/pdf'})); FV.pages = r.pages; FV.size = r.bytes.length; }
@@ -760,7 +760,7 @@ async function buildBook(d, all, tell){
   const rootRef = doc.context.nextRef(), refs = marks.map(() => doc.context.nextRef());
   marks.forEach((m,i) => doc.context.assign(refs[i], doc.context.obj({ Title:L.PDFHexString.fromText(m[0]), Parent:rootRef, Dest:to(m[1]), ...(i ? { Prev:refs[i-1] } : {}), ...(i < marks.length-1 ? { Next:refs[i+1] } : {}) })));
   doc.context.assign(rootRef, doc.context.obj({ Type:'Outlines', First:refs[0], Last:refs[refs.length-1], Count:marks.length })); doc.catalog.set(L.PDFName.of('Outlines'), rootRef); doc.catalog.set(L.PDFName.of('PageMode'), L.PDFName.of('UseOutlines'));
-  doc.setTitle('ملف مبيعات ' + ORG + ' ' + dmy(d)); tell('جارٍ حفظ الملف'); return { bytes:await doc.save(), pages:out.length };
+  doc.setTitle(DAILY + ' ' + d); tell('جارٍ حفظ الملف'); return { bytes:await doc.save(), pages:out.length };
 }
 
 /* لو المستخدم ضغط Ctrl+P مباشرة، يطبع نفس الورق المصمم */
