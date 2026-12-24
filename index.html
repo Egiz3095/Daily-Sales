@@ -97,7 +97,7 @@ svg.ch text{fill:var(--ink2);font-size:13px;font-family:inherit}svg.ch text.val{
 #pages{flex:1;overflow:auto;padding:24px}
 #paper{display:flex;flex-direction:column;align-items:center;gap:20px;zoom:var(--z,1);width:max-content;min-width:100%}
 #paper.book{flex-direction:row;justify-content:center;gap:2px}#paper.book .sheet{display:none}#paper.book .sheet.on{display:flex}
-.sheet{background:#fff;color:var(--ink);width:210mm;height:297mm;padding:10mm 16mm 9mm;display:flex;flex-direction:column;overflow:hidden;font-size:13px;line-height:1.5;flex:none}
+.sheet{background:#fff;color:var(--ink);width:210mm;height:297mm;padding:3mm;display:flex;flex-direction:column;overflow:hidden;font-size:13px;line-height:1.5;flex:none}
 .shead{display:flex;align-items:flex-end;gap:14px;margin-bottom:8mm}
 .shead h1{font-size:24px;font-weight:700;line-height:1.35}.shead p{color:var(--ink2);font-size:14px}
 .shead .r{margin-inline-start:auto;text-align:end;color:var(--ink2)}.shead .r b{display:block;color:var(--ink);font-weight:700;font-size:14px}.shead .mark img{width:auto;height:22mm}.shead.next .mark img{height:11mm}
@@ -249,7 +249,7 @@ table.daily thead th:first-child,.sheet table.daily thead tr.grp th:first-child{
 /* رابط الربط بالشيت. لا تكتب كلمة المرور في هذا الملف أبدًا. */
 const API_URL = 'https://script.google.com/macros/s/AKfycbzROWs5GONk07GxzEmQ8nJtK0zD9AcFeV8SvAtipaV5bFhvx6g43pbE1RI2Dj0cZzkmig/exec';
 /* الشعار: ارفع ملفًا باسم logo.png بجوار هذا الملف، وسيظهر في الشاشة وعلى الورق */
-const LOGO = 'logo.png', ORG = 'مجموعة العساف', ORG2 = ['للصناعة والتجارة والمقاولات','والاستشارات الهندسية'];
+const LOGO = 'logo.png', ORG = 'مجموعة العساف', ORG2 = ['للصناعة والتجارة والمقاولات'];
 
 const $ = id => document.getElementById(id);
 const DAYS = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
@@ -437,7 +437,7 @@ function deptTable(a, b, c){
   const total = D.range(a,b), prev = c ? D.range(c[0],c[1]) : 0;
   const rows = useDepts(q => D.range(a,b,q) || (c ? D.range(c[0],c[1],q) : 0)).map(q => [q, D.range(a,b,q), c ? D.range(c[0],c[1],q) : 0]);
   return { k:'table', title:'الأقسام', sub:c ? 'المقارنة ' + rangeText(c[0],c[1]) : null,
-    cols:[['القسم'],['المبيعات','n'],['من الإجمالي','n'],...(c ? [['فترة المقارنة','n'],['التغير','n']] : [])],
+    cols:[['القسم'],['المبيعات','n'],['من الإجمالي','n'],...(c ? [['فترة المقارنة','n'],['اتجاه التغير','n']] : [])],
     rows:rows.map(r => [r[0], text(Math.abs(r[1]) < .5 ? '–' : fmt(r[1]),'n key'), share(r[1],total), ...(c ? [r[2], chg(r[1],r[2])] : [])]),
     foot:['الإجمالي', total, text('100%','n'), ...(c ? [prev, change(total,prev)] : [])] };
 }
@@ -463,6 +463,8 @@ function alerts(){
   return out;
 }
 
+/* رأس عمود اليوم باسم الشهر، ومعه السنة عند المقارنة بالعام السابق */
+const dayMonth = d => +d.slice(8) + ' ' + MONTHS[+d.slice(5,7)-1] + (S.cmp === 'year' ? ' ' + d.slice(0,4) : '');
 const REP = {
   daily(){
     const d = S.day, p = S.cmp === 'year' ? prevYear(d) : prevMonth(d), a = mStart(d), pa = mStart(p), t = D.val(d), pt = D.val(p), mtd = D.range(a,d), pm = D.range(pa,p), wd = D.days(a,d).length, fri = wday(p) === 5;
@@ -474,16 +476,16 @@ const REP = {
     const facts = D.has(d) ? [top && top.v > 0 && ['أعلى قسم', top.q + ' بمبيعات ' + fmt(top.v) + ' ريال، وهي ' + ltr((top.v/t*100).toFixed(1) + '%') + ' من مبيعات اليوم'], pt && up && up.g > .5 && ['أكبر زيادة', up.q + ' بزيادة ' + fmt(up.g) + ' ريال عن يوم ' + dm(p)], pt && dn && dn.g < -.5 && ['أكبر انخفاض', dn.q + ' بانخفاض ' + fmt(-dn.g) + ' ريال عن يوم ' + dm(p)], none.length && ['بدون مبيعات اليوم', none.join('، ')]].filter(Boolean) : [];
     return { title:'تقرير المبيعات اليومي', sub:longDate(d), file:'التقرير اليومي ' + d, sign:true, meta:[['اليوم', DAYS[wday(d)]],['التاريخ', dmy(d)],['المقارنة', dmy(p)]], roomy:true, blocks:[
       !D.has(d) && { k:'note', text:wday(d) === 5 ? 'مبيعات الجمعة مضمومة على يوم الخميس السابق لها.' : 'لا توجد حركات مسجلة في هذا اليوم.' },
-      { k:'kpi', only:'screen', items:[['مبيعات اليوم', fmt(t), vs(t, pt, 'عن ' + dmy(p))], ['يوم المقارنة', fmt(pt), longDate(p).replace(/ \d{4}$/,'')], ['من أول الشهر', fmt(mtd), vs(mtd, pm, 'عن نفس الأيام')], ['متوسط اليوم', fmt(wd ? mtd/wd : 0), 'خلال ' + wd + ' يوم عمل']] },
-      { k:'table', cls:'daily', fix:2, groups:[['مبيعات اليوم',4],['من أول الشهر',3]], cols:[['م'],['القسم'],[dm(d),'n'],[dm(p),'n'],['الفرق','n'],['التغير','n'],[MONTHS[+d.slice(5,7)-1],'n'],[S.cmp === 'year' ? mName(p) : MONTHS[+p.slice(5,7)-1],'n'],['التغير','n']], rows, foot:['', 'الإجمالي', t, pt, delta(t-pt), change(t,pt), mtd, pm, change(mtd,pm)] },
-      { k:'pairs', only:'paper', items:[['أيام العمل', String(wd)], ['متوسط اليوم', fmt(wd ? mtd/wd : 0)], ...(D.depts.includes(ZAHAL) ? [['أمتار زحل اليوم', fmt(D.metres(d),1)], ['أمتار زحل للشهر', fmt(mRange(a,d),1)]] : [])] },
+      { k:'kpi', only:'screen', items:[['مبيعات اليوم', fmt(t), vs(t, pt, 'عن ' + dmy(p))], ['يوم المقارنة', fmt(pt), longDate(p).replace(/ \d{4}$/,'')], ['تراكمي الشهر', fmt(mtd), vs(mtd, pm, 'عن نفس الأيام')], ['متوسط أيام العمل', fmt(wd ? mtd/wd : 0), 'خلال ' + wd + ' يوم عمل']] },
+      { k:'table', cls:'daily', fix:2, groups:[['مبيعات اليوم',4],['تراكمي الشهر',3]], cols:[['م'],['القسم'],[dayMonth(d),'n'],[dayMonth(p),'n'],['التغير','n'],['اتجاه التغير','n'],[MONTHS[+d.slice(5,7)-1],'n'],[S.cmp === 'year' ? mName(p) : MONTHS[+p.slice(5,7)-1],'n'],['اتجاه التغير','n']], rows, foot:['', 'الإجمالي', t, pt, delta(t-pt), change(t,pt), mtd, pm, change(mtd,pm)] },
+      { k:'pairs', only:'paper', items:[['أيام العمل', String(wd)], ['متوسط أيام العمل', fmt(wd ? mtd/wd : 0)], ...(D.depts.includes(ZAHAL) ? [['كمية إنتاج زحل لليوم', fmt(D.metres(d),1) + ' م³'], ['كمية إنتاج زحل للشهر', fmt(mRange(a,d),1) + ' م³']] : [])] },
       facts.length && { k:'facts', only:'screen', title:'أبرز ما في اليوم', items:facts } ] };
   },
   monthly(){
     const a = S.month+'-01', b = ym(D.last) === S.month ? D.last : mEnd(a), c = against(a,b), t = D.range(a,b), pt = c ? D.range(c[0],c[1]) : 0, days = D.days(a,b);
     return { title:'مبيعات ' + mName(a), sub:b !== mEnd(a) ? 'حتى ' + longDate(b) : 'الشهر كامل', file:'التقرير الشهري ' + S.month, sign:true, bar:'تقرير ' + 'مبيعات ' + mName(a), meta:[['من', dmy(a)],['إلى', dmy(b)],['المقارنة', c ? mName(c[0]) : 'لا توجد']], blocks:[
       missNote(c) && { k:'note', text:missNote(c) },
-      { k:'kpi', items:[['إجمالي الشهر', fmt(t), vs(t,pt,'عن نفس الأيام من ' + (c ? mName(c[0]) : ''))], ['متوسط اليوم', fmt(days.length ? t/days.length : 0)], ['أيام العمل', String(days.length)]] },
+      { k:'kpi', items:[['إجمالي الشهر', fmt(t), vs(t,pt,'عن نفس الأيام من ' + (c ? mName(c[0]) : ''))], ['متوسط أيام العمل', fmt(days.length ? t/days.length : 0)], ['أيام العمل', String(days.length)]] },
       deptTable(a,b,c), trend(a,b), mixTable(a,b) ] };
   },
   period(){
@@ -493,9 +495,9 @@ const REP = {
     const g = useDepts(q => D.range(a,b,q)).map(q => { const x = byMonth(a,b,q); return [q, M.map(m => x.get(m)||0)]; }), k = v => text(Math.abs(v) < 50 ? '–' : fmt(v/1000, Math.abs(v) < 1e4 ? 1 : 0),'n');
     return { title:a.slice(5) === '01-01' && (b === D.last || b.slice(5) === '12-31') && a.slice(0,4) === b.slice(0,4) ? 'مبيعات عام ' + a.slice(0,4) : 'مبيعات الفترة', sub:rangeText(a,b), file:`تقرير فترة ${a} ${b}`, sign:true, bar:'تقرير المبيعات للفترة', meta:[['من', dmy(a)],['إلى', dmy(b)],['أيام العمل', String(days.length)]], blocks:[
       missNote(c) && { k:'note', text:missNote(c) },
-      { k:'kpi', items:[['إجمالي الفترة', fmt(t), vs(t,pt,'عن فترة المقارنة')], ['متوسط اليوم', fmt(days.length ? t/days.length : 0)], ['أيام العمل', String(days.length)]] },
+      { k:'kpi', items:[['إجمالي الفترة', fmt(t), vs(t,pt,'عن فترة المقارنة')], ['متوسط أيام العمل', fmt(days.length ? t/days.length : 0)], ['أيام العمل', String(days.length)]] },
       deptTable(a,b,c), trend(a,b),
-      M.length > 1 && { k:'table', title:'الشهور', cols:[['الشهر'],['المبيعات','n'],['أيام العمل','n'],['متوسط اليوم','n'],['عن الشهر السابق','n'],...(anyPy ? [['العام السابق','n'],['التغير','n']] : [])], rows:mrows.map(r => [mName(r.m), text(fmt(r.v),'n key'), text(String(r.w),'n'), r.w ? r.v/r.w : 0, change(r.v,r.before), ...(anyPy ? [r.py||0, change(r.v,r.py)] : [])]), foot:['الإجمالي', t, text(String(days.length),'n'), days.length ? t/days.length : 0, null, ...(anyPy ? [sum(mrows.map(r => r.py||0)), null] : [])] },
+      M.length > 1 && { k:'table', title:'الشهور', cols:[['الشهر'],['المبيعات','n'],['أيام العمل','n'],['متوسط أيام العمل','n'],['عن الشهر السابق','n'],...(anyPy ? [['العام السابق','n'],['اتجاه التغير','n']] : [])], rows:mrows.map(r => [mName(r.m), text(fmt(r.v),'n key'), text(String(r.w),'n'), r.w ? r.v/r.w : 0, change(r.v,r.before), ...(anyPy ? [r.py||0, change(r.v,r.py)] : [])]), foot:['الإجمالي', t, text(String(days.length),'n'), days.length ? t/days.length : 0, null, ...(anyPy ? [sum(mrows.map(r => r.py||0)), null] : [])] },
       M.length > 1 && M.length < 14 && { k:'table', grid:true, title:'الأقسام في كل شهر', sub:'بالألف ريال', cols:[['القسم'], ...M.map(m => [M.length > 12 ? +m.slice(5)+'/'+m.slice(2,4) : MONTHS[+m.slice(5)-1],'n']), ['الإجمالي','n']], rows:g.map(x => [x[0], ...x[1].map(k), text(fmt(sum(x[1])/1000),'n key')]), foot:['الإجمالي', ...M.map((m,i) => k(sum(g.map(x => x[1][i])))), text(fmt(t/1000),'n')] },
       mixTable(a,b) ] };
   },
