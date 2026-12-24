@@ -449,7 +449,7 @@ function alerts(){
 const REP = {
   daily(){
     const d = S.day, p = S.cmp === 'year' ? prevYear(d) : prevMonth(d), a = mStart(d), pa = mStart(p), t = D.val(d), pt = D.val(p), mtd = D.range(a,d), pm = D.range(pa,p), wd = D.days(a,d).length, fri = wday(p) === 5;
-    const list = useDepts(q => D.range(a,d,q) || D.val(p,q) || D.range(pa,p,q)), rows = []; let no = 0;
+    const list = useDepts(q => D.range(a,d,q) || D.val(p,q) || D.range(pa,p,q)).sort((x,y) => D.val(d,y)-D.val(d,x) || D.range(a,d,y)-D.range(a,d,x)), rows = []; let no = 0; /* الأكبر مبيعات في اليوم أولًا، ثم الأكبر في الشهر */
     list.forEach(q => { const v = D.val(d,q), pv = D.val(p,q), note = D.notes.get(d+'|'+q), z = q === ZAHAL, m = z ? D.metres(d) : 0, pmt = z ? D.metres(p) : 0, x = D.range(a,d,q), y = D.range(pa,p,q);
       rows.push({ lead0:z, cells:[text(String(++no),'n'), q, !v && note ? text(note,'n') : text(v ? fmt(v) : '–','n key'), !pv && fri ? text('الجمعة','n mute') : pv, delta(v-pv), chg(v,pv), x, y, chg(x,y)] });
       if (z) rows.push({ sub:true, cells:['', 'بالمتر', met1(m), met1(pmt), text(Math.abs(m-pmt) < .05 ? '–' : ltr((m > pmt ? '+' : '−') + fmt(Math.abs(m-pmt),1)),'n ' + (Math.abs(m-pmt) < .05 ? '' : m > pmt ? 'up' : 'down')), chg(m,pmt), met1(mRange(a,d)), met1(mRange(pa,p)), chg(mRange(a,d),mRange(pa,p))] }); });
