@@ -98,7 +98,7 @@ svg.ch text{fill:var(--ink2);font-size:13px;font-family:inherit}svg.ch text.val{
 .shead.next{margin-bottom:6mm;padding-bottom:2.5mm;border-bottom:1px solid var(--line)}.shead.next h1{font-size:14px}.shead.next p{font-size:12px}
 .sbody{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:8mm}.sbody>*{flex:none}
 .sfoot{display:flex;justify-content:space-between;margin-top:4mm;color:var(--ink2);font-size:11.5px}
-.sheet .fig .v{font-size:19px}.sheet .fig .l,.sheet .fig .s{font-size:12.5px}.sheet .fig.lead .v{font-size:38px}.sheet .fig.lead .s{font-size:14px}.sheet .figs{gap:10px 34px}
+.sheet .fig .v{font-size:19px}.sheet .fig .l,.sheet .fig .s{font-size:12.5px}.sheet .fig.lead .v{font-size:38px}.sheet .fig.lead .s{font-size:14px}
 .sheet .box>header{margin-bottom:5px}.sheet .box>header h2{font-size:15px}.sheet .box>header p{font-size:12px}
 .sheet th{font-size:12px;padding:3px 8px 6px}.sheet td{padding:6px 8px}.sheet th:first-child,.sheet td:first-child{padding-inline-start:0}.sheet tr.sub td{font-size:12px;padding-block:0 6px}.sheet tr.sub td:first-child{padding-inline-start:12px}.sheet tr.lead0 td{padding-bottom:1px}.sheet tfoot td{padding-top:8px}
 .sheet .scroll{overflow:visible}.sheet .grid td,.sheet .grid th{font-size:11px;padding-inline:3px}.sheet .grid td:first-child,.sheet .grid th:first-child{padding-inline-start:0}
@@ -112,6 +112,36 @@ svg.ch text{fill:var(--ink2);font-size:13px;font-family:inherit}svg.ch text.val{
  .fig.lead{width:100%}.fig.lead .v{font-size:44px}.figs{gap:14px 30px}.fig .v{font-size:20px}
  td,th{padding-inline:9px}.filters input[type=search]{width:100%}#pages{padding:12px}
 }
+/* الشكل الرسمي: ملخص داخل إطار، وجدول برأس ملون وصف إجمالي واضح */
+.figs{display:grid;grid-template-columns:1.5fr repeat(var(--c,2),1fr);gap:0;border:1px solid var(--base);border-top:3px solid var(--acc);align-items:stretch}
+.fig{padding:14px 18px;border-inline-start:1px solid var(--line)}.fig.lead{margin:0;border:0;background:var(--accsoft)}
+.fig .l{font-weight:500}.fig .v{font-size:26px;font-weight:700}.fig.lead .v{font-size:42px;color:var(--acc);line-height:1.3}
+table{border:1px solid var(--base)}
+th{background:var(--accsoft);color:var(--acc);font-weight:700;padding:10px 12px;border-bottom:1px solid var(--base)}
+th:first-child,td:first-child{padding-inline-start:14px}tr.sub td:first-child{padding-inline-start:28px}
+thead tr.grp th{text-align:center;border-bottom:1px solid var(--base);padding-block:7px}thead tr.grp th:first-child{text-align:start;vertical-align:middle}
+thead tr.grp + tr th:first-child{padding-inline-start:12px}
+tbody tr.z td{background:var(--soft)}
+tfoot td{background:var(--accsoft);border-top:2px solid var(--acc);padding-block:12px;font-weight:700}
+table.daily td:nth-child(6),thead tr.grp th:nth-child(n+2),table.daily thead tr:nth-child(2) th:nth-child(5){border-inline-start:1px solid var(--base)}
+table.daily tbody td:first-child{font-weight:500}table.daily tbody tr.sub td:first-child{font-weight:400}
+table.daily tbody td:nth-child(6){font-weight:700}table.daily tr.sub td:nth-child(6){font-weight:400}
+.facts{display:grid;grid-template-columns:auto 1fr;margin:0;border:1px solid var(--base)}
+.facts dt,.facts dd{margin:0;padding:9px 14px;border-top:1px solid var(--line)}.facts dt:first-of-type,.facts dd:first-of-type{border-top:0}
+.facts dt{background:var(--soft);color:var(--ink2);border-inline-end:1px solid var(--line);white-space:nowrap}
+.box>header h2{color:var(--acc)}
+.shead{border-bottom:2px solid var(--acc);padding-bottom:4mm;margin-bottom:6mm}.shead h1{font-weight:700}
+.shead .r b{font-size:16px}.shead.next{border-bottom:1px solid var(--acc)}
+.sbody{gap:6mm}.sfoot{border-top:1px solid var(--base);padding-top:2.5mm}
+.sheet .fig{padding:9px 12px}.sheet .fig .v{font-size:18px}.sheet .fig.lead .v,.sheet.roomy .fig.lead .v{font-size:32px}
+.sheet .fig .l,.sheet .fig .s,.sheet .fig.lead .s{font-size:12px}
+.sheet th{padding:6px 8px;font-size:12px}.sheet td{padding:5.5px 8px}.sheet tfoot td{padding-block:7px}
+.sheet th:first-child,.sheet td:first-child{padding-inline-start:10px}.sheet tr.sub td:first-child{padding-inline-start:20px}
+.sheet .grid th,.sheet .grid td{padding-inline:3px}.sheet .grid th:first-child,.sheet .grid td:first-child{padding-inline-start:7px}
+.sheet.roomy td{font-size:13.5px;padding-block:7.5px}.sheet.roomy th{font-size:12px}.sheet.roomy tr.sub td{font-size:12px;padding-block:0 7px}
+.sheet .facts dt,.sheet .facts dd{padding:6px 10px;font-size:12.5px}
+@media screen and (max-width:860px){.figs{grid-template-columns:1fr 1fr}.fig.lead{grid-column:1/-1}.fig:not(.lead){border-top:1px solid var(--line)}.fig .v{font-size:19px}.fig{padding:11px 13px}.facts{grid-template-columns:1fr}.facts dt{border-inline-end:0}.facts dd{border-top:0}table.daily td:first-child{white-space:nowrap}}
+
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @page{size:A4 portrait;margin:0}
 @media print{
@@ -316,18 +346,21 @@ function cell(c){
   return h('td',{class:c.c}, c.v);
 }
 const raw = c => c == null ? '' : typeof c === 'object' ? (typeof c.v === 'number' ? Math.round(c.v*100)/100 : c.v ?? '') : typeof c === 'number' ? Math.round(c*100)/100 : c;
-const thead = b => h('thead',{}, h('tr',{}, b.cols.map(c => h('th',{scope:'col',class:c[1]}, c[0]))));
-const trow = r => h('tr',{class:r.sub ? 'sub' : r.lead0 ? 'lead0' : null}, (r.cells||r).map(cell));
+const thead = b => h('thead',{}, b.groups && h('tr',{class:'grp'}, h('th',{scope:'col',rowspan:2}, b.cols[0][0]), b.groups.map(g => h('th',{scope:'colgroup',colspan:g[1]}, g[0]))), h('tr',{}, b.cols.slice(b.groups ? 1 : 0).map(c => h('th',{scope:'col',class:c[1]}, c[0]))));
+/* تظليل صف بعد صف، وسطر الأمتار يتبع لون صف زحل */
+const zebra = (rows) => { let n = 0; return rows.map(r => { if (!r.sub) n++; return n % 2 === 0; }); };
+const trow = (r, z) => h('tr',{class:[r.sub ? 'sub' : r.lead0 ? 'lead0' : '', z === true ? 'z' : ''].join(' ').trim() || null}, (r.cells||r).map(cell));
 const tfoot = b => b.foot && h('tfoot',{}, h('tr',{}, b.foot.map(cell)));
 const frame = (b, ...body) => h('section',{class:'box'}, b.title && h('header',{}, h('h2',{},b.title), b.sub && h('p',{},b.sub)), ...body);
 function unit(b){
-  if (b.k === 'kpi') return h('div',{class:'figs'}, b.items.map((i,n) => h('div',{class:'fig' + (n ? '' : ' lead')}, h('div',{class:'l'},i[0]), h('div',{class:'v'},i[1]), i[2] && h('div',{class:'s'}, i[2] instanceof Function ? i[2]() : i[2]))));
+  if (b.k === 'kpi') return h('div',{class:'figs',style:'--c:' + (b.items.length-1)}, b.items.map((i,n) => h('div',{class:'fig' + (n ? '' : ' lead')}, h('div',{class:'l'},i[0]), h('div',{class:'v'},i[1]), i[2] && h('div',{class:'s'}, i[2] instanceof Function ? i[2]() : i[2]))));
   if (b.k === 'note') return h('div',{class:'note'}, b.text);
   if (b.k === 'plot') { const p = h('div',{class:'plot'}); p._draw = b.draw; return frame(b, p); }
+  if (b.k === 'facts') return frame(b, h('dl',{class:'facts'}, b.items.map(i => [h('dt',{},i[0]), h('dd',{},i[1])])));
   if (b.k === 'list') return frame(b, h('ul',{class:'list'}, b.items.map(i => h('li',{}, h('b',{},i[0]), h('span',{},i[1])))));
   const rows = b.rows, lim = b.limit && !b.paper ? S.show : rows.length;
   if (!rows.length) return frame(b, h('div',{class:'empty'}, b.none || 'لا توجد بيانات في هذه الفترة'));
-  return frame(b, h('div',{class:'scroll'}, h('table',{class:b.grid && 'grid'}, thead(b), h('tbody',{}, rows.slice(0,lim).map(trow)), tfoot(b))), rows.length > lim && h('button',{class:'btn more',onclick:() => { S.show += 400; render(true); }}, 'عرض المزيد من ' + fmt(rows.length) + ' حركة'));
+  return frame(b, h('div',{class:'scroll'}, h('table',{class:b.cls || (b.grid && 'grid')}, thead(b), h('tbody',{}, (zs => rows.slice(0,lim).map((x,i) => trow(x, zs[i])))(zebra(rows))), tfoot(b))), rows.length > lim && h('button',{class:'btn more',onclick:() => { S.show += 400; render(true); }}, 'عرض المزيد من ' + fmt(rows.length) + ' حركة'));
 }
 const drawPlots = root => root.querySelectorAll('.plot').forEach(p => { const W = Math.max(280, p.clientWidth - parseFloat(getComputedStyle(p).paddingLeft)*2); p.replaceChildren(p._draw(Math.round(W), !!p.closest('.sheet'))); });
 
@@ -382,14 +415,18 @@ function alerts(){
 
 const REP = {
   daily(){
-    const d = S.day, p = S.cmp === 'year' ? prevYear(d) : prevMonth(d), a = mStart(d), t = D.val(d), pt = D.val(p), mtd = D.range(a,d), wd = D.days(a,d).length, fri = wday(p) === 5;
-    const rows = []; useDepts(q => D.range(a,d,q) || D.val(p,q)).forEach(q => { const v = D.val(d,q), pv = D.val(p,q), note = D.notes.get(d+'|'+q), m = q === ZAHAL ? D.metres(d) : 0, pm = q === ZAHAL ? D.metres(p) : 0, z = q === ZAHAL;
-      rows.push({ lead0:z, cells:[q, !v && note ? text(note,'n') : text(v ? fmt(v) : '–','n key'), !pv && fri ? text('الجمعة','n mute') : pv, delta(v-pv), chg(v,pv), D.range(a,d,q)] });
-      if (z) rows.push({ sub:true, cells:['بالمتر', met1(m), met1(pm), text(Math.abs(m-pm) < .05 ? '–' : ltr((m > pm ? '+' : '−') + fmt(Math.abs(m-pm),1)),'n'), chg(m,pm), met1(mRange(a,d))] }); });
-    return { title:'مبيعات ' + longDate(d), sub:'المقارنة مع ' + longDate(p), file:'التقرير اليومي ' + d, roomy:true, blocks:[
+    const d = S.day, p = S.cmp === 'year' ? prevYear(d) : prevMonth(d), a = mStart(d), pa = mStart(p), t = D.val(d), pt = D.val(p), mtd = D.range(a,d), pm = D.range(pa,p), wd = D.days(a,d).length, fri = wday(p) === 5;
+    const list = useDepts(q => D.range(a,d,q) || D.val(p,q) || D.range(pa,p,q)), rows = [];
+    list.forEach(q => { const v = D.val(d,q), pv = D.val(p,q), note = D.notes.get(d+'|'+q), z = q === ZAHAL, m = z ? D.metres(d) : 0, pmt = z ? D.metres(p) : 0, x = D.range(a,d,q), y = D.range(pa,p,q);
+      rows.push({ lead0:z, cells:[q, !v && note ? text(note,'n') : text(v ? fmt(v) : '–','n key'), !pv && fri ? text('الجمعة','n mute') : pv, delta(v-pv), chg(v,pv), x, y, chg(x,y)] });
+      if (z) rows.push({ sub:true, cells:['بالمتر', met1(m), met1(pmt), text(Math.abs(m-pmt) < .05 ? '–' : ltr((m > pmt ? '+' : '−') + fmt(Math.abs(m-pmt),1)),'n'), chg(m,pmt), met1(mRange(a,d)), met1(mRange(pa,p)), chg(mRange(a,d),mRange(pa,p))] }); });
+    const A = list.map(q => ({ q, v:D.val(d,q), g:D.val(d,q)-D.val(p,q) })), top = A.slice().sort((x,y) => y.v-x.v)[0], up = A.slice().sort((x,y) => y.g-x.g)[0], dn = A.slice().sort((x,y) => x.g-y.g)[0], none = A.filter(x => !x.v).map(x => x.q);
+    const facts = D.has(d) ? [top && top.v > 0 && ['أعلى قسم', top.q + ' بمبيعات ' + fmt(top.v) + ' ريال، وهي ' + ltr((top.v/t*100).toFixed(1) + '%') + ' من مبيعات اليوم'], pt && up && up.g > .5 && ['أكبر زيادة', up.q + ' بزيادة ' + fmt(up.g) + ' ريال عن يوم ' + dm(p)], pt && dn && dn.g < -.5 && ['أكبر انخفاض', dn.q + ' بانخفاض ' + fmt(-dn.g) + ' ريال عن يوم ' + dm(p)], none.length && ['بدون مبيعات اليوم', none.join('، ')]].filter(Boolean) : [];
+    return { title:'تقرير المبيعات اليومي', sub:longDate(d), file:'التقرير اليومي ' + d, roomy:true, blocks:[
       !D.has(d) && { k:'note', text:wday(d) === 5 ? 'مبيعات الجمعة مضمومة على يوم الخميس السابق لها.' : 'لا توجد حركات مسجلة في هذا اليوم.' },
-      { k:'kpi', items:[['إجمالي اليوم', fmt(t), vs(t, pt, 'عن يوم ' + dm(p))], ['من أول الشهر', fmt(mtd)], ['متوسط اليوم', fmt(wd ? mtd/wd : 0)]] },
-      { k:'table', cols:[['القسم'],['اليوم','n'],['يوم ' + dm(p),'n'],['الفرق','n'],['التغير','n'],['من أول الشهر','n']], rows, foot:['الإجمالي', t, pt, delta(t-pt), change(t,pt), mtd] } ] };
+      { k:'kpi', items:[['مبيعات اليوم', fmt(t), vs(t, pt, 'عن ' + dmy(p))], ['يوم المقارنة', fmt(pt), longDate(p).replace(/ \d{4}$/,'')], ['من أول الشهر', fmt(mtd), vs(mtd, pm, 'عن نفس الأيام')], ['متوسط اليوم', fmt(wd ? mtd/wd : 0), 'خلال ' + wd + ' يوم عمل']] },
+      { k:'table', cls:'daily', groups:[['اليوم',4],['من أول الشهر',3]], cols:[['القسم'],[dm(d),'n'],[dm(p),'n'],['الفرق','n'],['التغير','n'],[MONTHS[+d.slice(5,7)-1],'n'],[S.cmp === 'year' ? mName(p) : MONTHS[+p.slice(5,7)-1],'n'],['التغير','n']], rows, foot:['الإجمالي', t, pt, delta(t-pt), change(t,pt), mtd, pm, change(mtd,pm)] },
+      facts.length && { k:'facts', title:'أبرز ما في اليوم', items:facts } ] };
   },
   monthly(){
     const a = S.month+'-01', b = ym(D.last) === S.month ? D.last : mEnd(a), c = against(a,b), t = D.range(a,b), pt = c ? D.range(c[0],c[1]) : 0, days = D.days(a,b);
@@ -496,10 +533,10 @@ function compose(){
     let b = { ...b0, w:'', paper:true };
     if (b.tx) { if (!(P.det || R.forceDetails)) return; if (b.rows.length > PRINT_ROWS) b = { ...b, title:(b.title||'الحركات') + ' (أول ' + PRINT_ROWS + ' من ' + fmt(b.rows.length) + ')', rows:b.rows.slice(0,PRINT_ROWS) }; }
     if (b.k !== 'table' || !b.rows.length) { const el = unit(b); mount(el); if (!fits() && body.children.length > 1) { el.remove(); add(); mount(el); } return; }
-    let tb, box; const open = more => { tb = h('tbody',{}); box = frame({ ...b, title:more && b.title ? b.title + ' (تابع)' : b.title, sub:more ? null : b.sub }, h('table',{class:b.grid && 'grid'}, thead(b), tb)); body.append(box); };
+    let tb, box; const open = more => { tb = h('tbody',{}); box = frame({ ...b, title:more && b.title ? b.title + ' (تابع)' : b.title, sub:more ? null : b.sub }, h('table',{class:b.cls || (b.grid && 'grid')}, thead(b), tb)); body.append(box); };
     open(false); b.rows.slice(0, b.rows.length <= 14 ? 15 : 3).forEach(r => tb.append(trow(r)));
     if (!fits() && body.children.length > 1) { box.remove(); add(); open(false); } else tb.replaceChildren();
-    b.rows.forEach(r => { const tr = trow(r); tb.append(tr); if (!fits()) { tr.remove(); add(); open(true); tb.append(tr); } });
+    const zs = zebra(b.rows); b.rows.forEach((r,i) => { const tr = trow(r, zs[i]); tb.append(tr); if (!fits()) { tr.remove(); add(); open(true); tb.append(tr); } });
     const f = tfoot(b); if (f) { tb.parentNode.append(f); if (!fits()) { f.remove(); const last = tb.lastElementChild; last.remove(); add(); open(true); tb.append(last); tb.parentNode.append(f); } }
   });
   sheets.forEach((s,i) => { const p = s.querySelector('.pg'); if (p) p.textContent = 'صفحة ' + (i+1) + ' من ' + sheets.length; });
